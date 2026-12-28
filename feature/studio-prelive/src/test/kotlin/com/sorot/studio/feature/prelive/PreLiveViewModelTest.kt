@@ -19,6 +19,7 @@ import com.sorot.studio.core.domain.usecase.StartBroadcastUseCase
 import com.sorot.studio.core.domain.usecase.ValidatePreLiveConfigUseCase
 import com.sorot.studio.core.domain.usecase.ValidateTikTokRtmpCredentialsUseCase
 import com.sorot.studio.core.media.FakeLiveStreamEngine
+import com.sorot.studio.core.media.ProcessStatsSampler
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
@@ -83,6 +84,7 @@ class PreLiveViewModelTest {
             ),
             calculateHourlyDataUsageUseCase = CalculateHourlyDataUsageUseCase(),
             activeBroadcastConfigHolder = ActiveBroadcastConfigHolder(),
+            processStatsSampler = ProcessStatsSampler(),
             isDebugBuild = true,
         )
         advanceUntilIdle()

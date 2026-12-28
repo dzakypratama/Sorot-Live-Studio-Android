@@ -21,6 +21,7 @@ import com.sorot.studio.core.domain.usecase.CalculateHourlyDataUsageUseCase
 import com.sorot.studio.core.domain.usecase.StartBroadcastUseCase
 import com.sorot.studio.core.domain.usecase.ValidateTikTokRtmpCredentialsUseCase
 import com.sorot.studio.core.media.LiveStreamEngine
+import com.sorot.studio.core.media.ProcessStatsSampler
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -35,8 +36,10 @@ import javax.inject.Inject
 import javax.inject.Named
 
 data class PreLiveUiState(
-    val title: String = "Ngobrol & Q&A Sore Ini",
-    val category: String = "Ngobrol Santai",
+    val title: String = "",
+    val category: String = "Just Chatting",
+    val creatorName: String? = null,
+    val creatorAvatarUrl: String? = null,
     val thumbnailUri: String? = null,
     val privacy: BroadcastPrivacy = BroadcastPrivacy.PUBLIC,
     val ageRestricted18Plus: Boolean = false,
@@ -48,7 +51,7 @@ data class PreLiveUiState(
     val interactionMode: InteractionMode = InteractionMode.RTMP_ONLY,
     val selectedProfile: StreamQualityProfile = StreamQualityProfile.TikTokPortrait720p,
     val estimatedMbPerHour: Double = 1286.0,
-    val vuLevelNormalized: Float = 0.25f,
+    val vuLevelNormalized: Float = 0f,
     val isFrontCamera: Boolean = true,
     val isFlashEnabled: Boolean = false,
     val isMicMuted: Boolean = false,
@@ -75,6 +78,7 @@ class PreLiveViewModel @Inject constructor(
     private val startBroadcastUseCase: StartBroadcastUseCase,
     private val calculateHourlyDataUsageUseCase: CalculateHourlyDataUsageUseCase,
     private val activeBroadcastConfigHolder: ActiveBroadcastConfigHolder,
+    private val processStatsSampler: ProcessStatsSampler,
     @Named("is_debug_build") private val isDebugBuild: Boolean,
 ) : ViewModel() {
 
@@ -87,6 +91,7 @@ class PreLiveViewModel @Inject constructor(
     val uiState: StateFlow<PreLiveUiState> = _uiState.asStateFlow()
 
     private var countdownJob: Job? = null
+    private var statsJob: Job? = null
 
     init {
         loadSavedDestinationAndRecovery()
@@ -97,6 +102,12 @@ class PreLiveViewModel @Inject constructor(
         viewModelScope.launch {
             val session = authRepository.getCurrentSession()
             val openId = session?.user?.openId
+            _uiState.update {
+                it.copy(
+                    creatorName = session?.user?.displayName,
+                    creatorAvatarUrl = session?.user?.avatarUrl,
+                )
+            }
             if (openId != null) {
                 val saved = credentialRepository.loadTikTokDestination(openId)
                 val unfinished = historyRepository.findUnfinishedBroadcast(openId)
@@ -129,20 +140,6 @@ class PreLiveViewModel @Inject constructor(
             streamEngine.telemetryFlow.collectLatest { telemetry ->
                 val normalized = ((telemetry.audioLevelDb + 60f) / 60f).coerceIn(0f, 1f)
                 workspaceController.syncMicMeter(normalized, _uiState.value.isMicMuted)
-                val runtime = Runtime.getRuntime()
-                val usedMb = ((runtime.totalMemory() - runtime.freeMemory()) / (1024L * 1024L)).toInt().coerceAtLeast(64)
-                val maxMb = (runtime.maxMemory() / (1024L * 1024L)).toInt().coerceAtLeast(512)
-                workspaceController.updatePerformance(
-                    PerformanceMetrics(
-                        cpuUsagePercent = (18 + (telemetry.actualFps / 2f).toInt()).coerceIn(10, 95),
-                        memoryUsedMb = usedMb,
-                        memoryTotalMb = maxMb,
-                        fps = telemetry.actualFps.takeIf { it > 0f } ?: _uiState.value.selectedProfile.fps.toFloat(),
-                        droppedFrames = telemetry.droppedFrames,
-                        bitrateKbps = telemetry.actualBitrateKbps.takeIf { it > 0 } ?: _uiState.value.selectedProfile.targetBitrateKbps,
-                        rttMs = telemetry.rttMs.takeIf { it > 0L } ?: 32L,
-                    ),
-                )
                 _uiState.update { it.copy(vuLevelNormalized = normalized) }
             }
         }
@@ -161,6 +158,31 @@ class PreLiveViewModel @Inject constructor(
                 _uiState.update { it.copy(isMicMuted = muted) }
             }
         }
+    }
+
+    /** Starts real CPU/memory sampling. Called from the UI so it only runs while the screen is visible. */
+    fun startPerformanceMonitoring() {
+        if (statsJob?.isActive == true) return
+        statsJob = viewModelScope.launch {
+            processStatsSampler.statsFlow().collect { stats ->
+                val telemetry = streamEngine.telemetryFlow.value
+                workspaceController.updatePerformance(
+                    PerformanceMetrics(
+                        cpuUsagePercent = stats.cpuPercent,
+                        memoryUsedMb = stats.memoryMb,
+                        fps = _uiState.value.selectedProfile.fps.toFloat(),
+                        droppedFrames = telemetry.droppedFrames,
+                        bitrateKbps = telemetry.actualBitrateKbps,
+                        rttMs = telemetry.rttMs,
+                    ),
+                )
+            }
+        }
+    }
+
+    fun stopPerformanceMonitoring() {
+        statsJob?.cancel()
+        statsJob = null
     }
 
     fun onTitleChanged(title: String) {

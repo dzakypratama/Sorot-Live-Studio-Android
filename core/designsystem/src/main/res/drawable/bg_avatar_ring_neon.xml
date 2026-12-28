@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <gradient
+        android:angle="45"
+        android:startColor="@color/sorot_accent_secondary"
+        android:centerColor="@color/sorot_indigo_pulse"
+        android:endColor="@color/sorot_accent_primary" />
+</shape>

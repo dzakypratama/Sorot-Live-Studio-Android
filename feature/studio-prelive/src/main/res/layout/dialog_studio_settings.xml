@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/sorot_bg_surface">
+
+    <!-- Exact Match to Cikoo Live Studio Settings Screen (step_29) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Settings — Studio &amp; Performa"
+            android:textColor="@color/sorot_text_primary"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <!-- Performa Section -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="Performa"
+            android:textColor="@color/sorot_text_primary"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/cbModeHpKentang"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Mode HP kentang"
+            android:textColor="@color/sorot_text_primary"
+            android:textSize="13sp"
+            app:buttonTint="@color/sorot_accent_primary" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="32dp"
+            android:text="Sekali klik: 720p 30 FPS, bitrate 2.500, preview mati saat live, kamera yang tidak tayang dimatikan."
+            android:textColor="@color/sorot_text_secondary"
+            android:textSize="11sp" />
+
+        <!-- Segmented Pills: Hemat | Seimbang | Kualitas -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <TextView android:id="@+id/pillPerfHemat" android:layout_width="wrap_content" android:layout_height="30dp" android:background="@drawable/bg_scene_pill_inactive" android:gravity="center" android:paddingHorizontal="14dp" android:text="Hemat" android:textColor="@color/sorot_text_primary" android:textSize="11.5sp" android:textStyle="bold" />
+            <TextView android:id="@+id/pillPerfSeimbang" android:layout_width="wrap_content" android:layout_height="30dp" android:layout_marginStart="6dp" android:background="@drawable/bg_row_crimson_solid" android:gravity="center" android:paddingHorizontal="14dp" android:text="Seimbang" android:textColor="@color/sorot_text_primary" android:textSize="11.5sp" android:textStyle="bold" />
+            <TextView android:id="@+id/pillPerfKualitas" android:layout_width="wrap_content" android:layout_height="30dp" android:layout_marginStart="6dp" android:background="@drawable/bg_scene_pill_inactive" android:gravity="center" android:paddingHorizontal="14dp" android:text="Kualitas" android:textColor="@color/sorot_text_primary" android:textSize="11.5sp" android:textStyle="bold" />
+        </LinearLayout>
+
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/cbShowPreviewLive"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:checked="true"
+            android:text="Tampilkan preview saat live"
+            android:textColor="@color/sorot_text_primary"
+            android:textSize="12.5sp"
+            app:buttonTint="@color/sorot_accent_primary" />
+
+        <!-- Prioritas proses -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Prioritas proses (thread render)"
+            android:textColor="@color/sorot_text_primary"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="horizontal">
+
+            <TextView android:id="@+id/pillPrioNormal" android:layout_width="wrap_content" android:layout_height="30dp" android:background="@drawable/bg_scene_pill_inactive" android:gravity="center" android:paddingHorizontal="14dp" android:text="Normal" android:textColor="@color/sorot_text_primary" android:textSize="11.5sp" android:textStyle="bold" />
+            <TextView android:id="@+id/pillPrioTinggi" android:layout_width="wrap_content" android:layout_height="30dp" android:layout_marginStart="6dp" android:background="@drawable/bg_row_crimson_solid" android:gravity="center" android:paddingHorizontal="14dp" android:text="Tinggi" android:textColor="@color/sorot_text_primary" android:textSize="11.5sp" android:textStyle="bold" />
+            <TextView android:id="@+id/pillPrioSangatTinggi" android:layout_width="wrap_content" android:layout_height="30dp" android:layout_marginStart="6dp" android:background="@drawable/bg_scene_pill_inactive" android:gravity="center" android:paddingHorizontal="14dp" android:text="Sangat tinggi" android:textColor="@color/sorot_text_primary" android:textSize="11.5sp" android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Tema Switcher: Hitam | Abu | Hitam pekat -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Tema"
+            android:textColor="@color/sorot_text_primary"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="horizontal">
+
+            <TextView android:id="@+id/pillTemaHitam" android:layout_width="wrap_content" android:layout_height="30dp" android:background="@drawable/bg_row_crimson_solid" android:gravity="center" android:paddingHorizontal="14dp" android:text="Hitam" android:textColor="@color/sorot_text_primary" android:textSize="11.5sp" android:textStyle="bold" />
+            <TextView android:id="@+id/pillTemaAbu" android:layout_width="wrap_content" android:layout_height="30dp" android:layout_marginStart="6dp" android:background="@drawable/bg_scene_pill_inactive" android:gravity="center" android:paddingHorizontal="14dp" android:text="Abu" android:textColor="@color/sorot_text_primary" android:textSize="11.5sp" android:textStyle="bold" />
+            <TextView android:id="@+id/pillTemaPekat" android:layout_width="wrap_content" android:layout_height="30dp" android:layout_marginStart="6dp" android:background="@drawable/bg_scene_pill_inactive" android:gravity="center" android:paddingHorizontal="14dp" android:text="Hitam pekat" android:textColor="@color/sorot_text_primary" android:textSize="11.5sp" android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Recording Section -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="Recording (MP4 - Movies/SorotLiveStudio)"
+            android:textColor="@color/sorot_text_primary"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/cbUseStreamEncoder"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="Use stream encoder (same quality)"
+            android:textColor="@color/sorot_text_primary"
+            android:textSize="12.5sp"
+            app:buttonTint="@color/sorot_accent_primary" />
+
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/cbKeepLiveScreenOff"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="Layar Mati / Tutup Tetap LIVE (Output Hitam)"
+            android:textColor="@color/sorot_text_primary"
+            android:textSize="12.5sp"
+            app:buttonTint="@color/sorot_accent_primary" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="32dp"
+            android:text="Stream &amp; rekaman tetap berjalan mulus walau perangkat dikunci/ditutup."
+            android:textColor="@color/sorot_text_secondary"
+            android:textSize="11sp" />
+
+        <!-- Actions: Open Stream Key RTMP + Close -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnOpenRtmpConfig"
+                style="@style/Widget.SorotStudio.Button.Primary"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="Atur Stream Key RTMP"
+                android:textSize="12sp"
+                app:cornerRadius="8dp" />
+
+            <TextView
+                android:id="@+id/btnCloseSettings"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_btn_steel_blue"
+                android:gravity="center"
+                android:paddingHorizontal="20dp"
+                android:text="Close"
+                android:textColor="@color/sorot_text_primary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

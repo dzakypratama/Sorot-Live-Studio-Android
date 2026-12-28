@@ -1,6 +1,6 @@
 plugins {
     alias(libs.plugins.sorot.android.library)
-    alias(libs.plugins.sorot.android.compose)
+    alias(libs.plugins.sorot.android.views)
     alias(libs.plugins.sorot.android.hilt)
 }
 
@@ -9,6 +9,7 @@ android {
 }
 
 dependencies {
+    implementation(projects.core.common)
     implementation(projects.core.domain)
     implementation(projects.core.designsystem)
     implementation(projects.core.mediaEngine)
@@ -16,10 +17,6 @@ dependencies {
     implementation(projects.feature.moderation)
     implementation(projects.feature.studioPrelive)
     implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.activity.compose)
-    implementation(libs.androidx.lifecycle.runtime.compose)
-    implementation(libs.androidx.lifecycle.viewmodel.compose)
-    implementation(libs.androidx.hilt.navigation.compose)
     implementation(libs.rootencoder.library)
 
     testImplementation(libs.junit4)

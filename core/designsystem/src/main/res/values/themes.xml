@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.SorotStudio.Base" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/sorot_accent_primary</item>
+        <item name="colorOnPrimary">@color/sorot_text_primary</item>
+        <item name="colorSecondary">@color/sorot_accent_secondary</item>
+        <item name="colorOnSecondary">@color/sorot_bg_canvas</item>
+        <item name="colorTertiary">@color/sorot_indigo_pulse</item>
+        <item name="android:colorBackground">@color/sorot_bg_workspace</item>
+        <item name="colorSurface">@color/sorot_bg_surface</item>
+        <item name="colorSurfaceVariant">@color/sorot_bg_surface_hover</item>
+        <item name="colorOnSurface">@color/sorot_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/sorot_text_secondary</item>
+        <item name="colorOutline">@color/sorot_border_subtle</item>
+        <item name="colorError">@color/sorot_accent_primary</item>
+        <item name="android:windowBackground">@color/sorot_bg_workspace</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/sorot_bg_surface</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.SorotStudio.BottomSheet</item>
+    </style>
+
+    <style name="ThemeOverlay.SorotStudio.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.SorotStudio.BottomSheet</item>
+    </style>
+
+    <style name="Widget.SorotStudio.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/sorot_bg_surface</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.SorotStudio.BottomSheet</item>
+    </style>
+
+    <style name="ShapeAppearance.SorotStudio.BottomSheet" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">18dp</item>
+        <item name="cornerSizeTopRight">18dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+    <style name="Widget.SorotStudio.Button.Primary" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/sorot_accent_primary</item>
+        <item name="android:textColor">@color/sorot_text_primary</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="Widget.SorotStudio.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="strokeColor">@color/sorot_border_subtle</item>
+        <item name="android:textColor">@color/sorot_text_primary</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="TextAppearance.SorotStudio.Mono" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+</resources>

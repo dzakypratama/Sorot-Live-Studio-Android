@@ -20,7 +20,6 @@ kotlin {
 dependencies {
     compileOnly(libs.android.gradlePlugin)
     compileOnly(libs.kotlin.gradlePlugin)
-    compileOnly(libs.compose.gradlePlugin)
     compileOnly(libs.ksp.gradlePlugin)
     compileOnly(libs.hilt.gradlePlugin)
     compileOnly(libs.detekt.gradlePlugin)
@@ -36,9 +35,9 @@ gradlePlugin {
             id = "sorot.android.library"
             implementationClass = "AndroidLibraryConventionPlugin"
         }
-        register("androidCompose") {
-            id = "sorot.android.compose"
-            implementationClass = "AndroidComposeConventionPlugin"
+        register("androidViews") {
+            id = "sorot.android.views"
+            implementationClass = "AndroidViewsConventionPlugin"
         }
         register("androidHilt") {
             id = "sorot.android.hilt"

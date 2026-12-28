@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sorot_bg_workspace">
+
+    <include
+        android:id="@+id/studioShell"
+        layout="@layout/view_tiktok_live_studio_shell"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Unfinished Broadcast Recovery Banner -->
+    <LinearLayout
+        android:id="@+id/bannerUnfinished"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="40dp"
+        android:background="@drawable/bg_studio_card"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="14dp"
+        android:paddingEnd="4dp"
+        android:paddingVertical="6dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Siaran LIVE sebelumnya terhenti mendadak"
+            android:textColor="@color/sorot_text_primary"
+            android:textSize="12sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRecoverSummary"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Lihat Ringkasan" />
+
+        <ImageButton
+            android:id="@+id/btnDismissRecovery"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Tutup"
+            android:src="@drawable/ic_close"
+            app:tint="@color/sorot_text_secondary" />
+    </LinearLayout>
+
+    <!-- 3-2-1 Countdown Overlay -->
+    <LinearLayout
+        android:id="@+id/overlayCountdown"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/sorot_overlay_scrim"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Mulai LIVE dalam"
+            android:textColor="@color/sorot_text_secondary"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/tvCountdownNumber"
+            style="@style/TextAppearance.SorotStudio.Mono"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginVertical="14dp"
+            android:text="3"
+            android:textColor="@color/sorot_accent_primary"
+            android:textSize="88sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCancelCountdown"
+            style="@style/Widget.SorotStudio.Button.Outlined"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Batalkan" />
+    </LinearLayout>
+</FrameLayout>

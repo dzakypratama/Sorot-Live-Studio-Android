@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/studioRootContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sorot_bg_canvas"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true">
+
+    <!-- Top Studio Header Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        android:background="@drawable/bg_studio_topbar"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="10dp">
+
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:src="@drawable/ic_brand_logo"
+            android:contentDescription="Sorot Live Studio" />
+
+        <TextView
+            android:id="@+id/tvBrandName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:letterSpacing="0.06"
+            android:text="SOROT STUDIO"
+            android:textColor="@color/sorot_text_primary"
+            android:textSize="11.5sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="5dp"
+            android:background="@drawable/bg_badge_pro"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="1dp"
+            android:text="PRO"
+            android:textColor="@color/sorot_text_primary"
+            android:textSize="8.5sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvLiveBadge"
+            style="@style/TextAppearance.SorotStudio.Mono"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_btn_crimson_pill"
+            android:paddingHorizontal="7dp"
+            android:paddingVertical="2dp"
+            android:text="LIVE 00:00"
+            android:textColor="@color/sorot_text_primary"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/tvTopTelemetry"
+            style="@style/TextAppearance.SorotStudio.Mono"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="6dp"
+            android:text="60 FPS · CPU 0%"
+            android:textColor="@color/sorot_text_secondary"
+            android:textSize="10sp" />
+
+        <ImageButton
+            android:id="@+id/btnSwitchCamera"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Ganti kamera"
+            android:src="@drawable/ic_camera_switch"
+            app:tint="@color/sorot_text_secondary" />
+
+        <ImageButton
+            android:id="@+id/btnTopModeration"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Moderasi"
+            android:src="@drawable/ic_shield"
+            app:tint="@color/sorot_status_good"
+            android:visibility="gone" />
+
+        <ImageButton
+            android:id="@+id/btnEditLiveInfo"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Info LIVE"
+            android:src="@drawable/ic_edit"
+            app:tint="@color/sorot_text_secondary" />
+    </LinearLayout>
+
+    <View android:layout_width="match_parent" android:layout_height="1.5dp" android:background="@drawable/divider_neon_accent" />
+
+    <!-- Optional Warning / Notice Banner -->
+    <TextView
+        android:id="@+id/tvStatusBanner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/sorot_status_warn_bg"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="4dp"
+        android:textColor="@color/sorot_status_warn"
+        android:textSize="11sp"
+        android:maxLines="2"
+        android:visibility="gone" />
+
+    <!-- Portrait Horizontal Navigation Rail (Matches Left Vertical Rail in Workstation) -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:background="@color/sorot_bg_workspace"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="8dp">
+
+            <LinearLayout android:id="@+id/railSources" android:layout_width="wrap_content" android:layout_height="32dp" android:background="@drawable/bg_rail_item_active" android:gravity="center" android:orientation="horizontal" android:paddingHorizontal="9dp">
+                <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_layers" app:tint="@color/sorot_text_primary" android:contentDescription="@null" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="5dp" android:text="Sources" android:textColor="@color/sorot_text_primary" android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/railAudio" android:layout_width="wrap_content" android:layout_height="32dp" android:layout_marginStart="5dp" android:gravity="center" android:orientation="horizontal" android:paddingHorizontal="9dp">
+                <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_volume_up" app:tint="@color/sorot_text_secondary" android:contentDescription="@null" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="5dp" android:text="Audio" android:textColor="@color/sorot_text_secondary" android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/railLagu" android:layout_width="wrap_content" android:layout_height="32dp" android:layout_marginStart="5dp" android:gravity="center" android:orientation="horizontal" android:paddingHorizontal="9dp">
+                <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_music" app:tint="@color/sorot_text_secondary" android:contentDescription="@null" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="5dp" android:text="Lagu" android:textColor="@color/sorot_text_secondary" android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/railChat" android:layout_width="wrap_content" android:layout_height="32dp" android:layout_marginStart="5dp" android:gravity="center" android:orientation="horizontal" android:paddingHorizontal="9dp">
+                <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_chat" app:tint="@color/sorot_text_secondary" android:contentDescription="@null" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="5dp" android:text="Chat" android:textColor="@color/sorot_text_secondary" android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/railStudio" android:layout_width="wrap_content" android:layout_height="32dp" android:layout_marginStart="5dp" android:gravity="center" android:orientation="horizontal" android:paddingHorizontal="9dp">
+                <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_widgets" app:tint="@color/sorot_text_secondary" android:contentDescription="@null" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="5dp" android:text="Studio" android:textColor="@color/sorot_text_secondary" android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout android:id="@+id/railSettings" android:layout_width="wrap_content" android:layout_height="32dp" android:layout_marginStart="5dp" android:gravity="center" android:orientation="horizontal" android:paddingHorizontal="9dp">
+                <ImageView android:layout_width="14dp" android:layout_height="14dp" android:src="@drawable/ic_settings" app:tint="@color/sorot_text_secondary" android:contentDescription="@null" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="5dp" android:text="Settings" android:textColor="@color/sorot_text_secondary" android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/sorot_border_subtle" />
+
+    <!-- Center Broadcast Preview Canvas + Floating Action Bar + Zoom Pill -->
+    <LinearLayout
+        android:id="@+id/canvasStageArea"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1.15"
+        android:background="@color/sorot_bg_canvas"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingTop="4dp"
+        android:paddingBottom="6dp">
+
+        <com.sorot.studio.feature.prelive.studio.InteractiveStudioCanvasView
+            android:id="@+id/interactiveCanvas"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- Floating Source Action Toolbar (Exact Match to step_17) -->
+        <HorizontalScrollView
+            android:id="@+id/floatingSourceBar"
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/bg_floating_toolbar"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="10dp">
+
+                <TextView android:id="@+id/btnFloatProperties" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Properties" android:textColor="@color/sorot_text_primary" android:textSize="10.5sp" />
+                <TextView android:id="@+id/btnFloatFilters" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:text="Filters" android:textColor="@color/sorot_text_primary" android:textSize="10.5sp" />
+                <TextView android:id="@+id/btnFloatCrop" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:text="Crop" android:textColor="@color/sorot_text_primary" android:textSize="10.5sp" />
+                <TextView android:id="@+id/btnFloatTransform" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:text="Transform" android:textColor="@color/sorot_text_primary" android:textSize="10.5sp" />
+                <ImageButton android:id="@+id/btnFloatDelete" android:layout_width="24dp" android:layout_height="24dp" android:layout_marginStart="6dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Hapus source" android:src="@drawable/ic_delete" app:tint="@color/sorot_accent_primary" />
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <!-- Floating Canvas Zoom Pill (Exact Match to step_27) -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="26dp"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/bg_floating_toolbar"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="8dp">
+
+            <TextView android:id="@+id/btnZoomOut" android:layout_width="22dp" android:layout_height="match_parent" android:gravity="center" android:text="−" android:textColor="@color/sorot_text_primary" android:textSize="13sp" android:textStyle="bold" />
+            <TextView android:id="@+id/tvZoomPercent" style="@style/TextAppearance.SorotStudio.Mono" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="6dp" android:text="92%" android:textColor="@color/sorot_text_primary" android:textSize="10.5sp" />
+            <TextView android:id="@+id/btnZoomIn" android:layout_width="22dp" android:layout_height="match_parent" android:gravity="center" android:text="+" android:textColor="@color/sorot_text_primary" android:textSize="13sp" android:textStyle="bold" />
+            <TextView android:id="@+id/btnZoomReset" android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center" android:paddingStart="6dp" android:text="×" android:textColor="@color/sorot_text_secondary" android:textSize="12sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/sorot_border_subtle" />
+
+    <!-- Contextual Inspector Panel Area -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="0.85"
+        android:background="@color/sorot_bg_surface">
+
+        <!-- Sources Inspector -->
+        <LinearLayout android:id="@+id/panelSources" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="10dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                <TextView android:id="@+id/tvSourcesHeader" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Sources" android:textColor="@color/sorot_text_primary" android:textSize="13sp" android:textStyle="bold" />
+                <ImageButton android:id="@+id/btnAddSource" android:layout_width="28dp" android:layout_height="28dp" android:background="@drawable/bg_rail_item_active" android:contentDescription="Tambah Source" android:src="@drawable/ic_add" app:tint="@color/sorot_text_primary" />
+                <ImageButton android:id="@+id/btnRemoveSelectedSource" android:layout_width="28dp" android:layout_height="28dp" android:layout_marginStart="5dp" android:background="@drawable/bg_rail_item_active" android:contentDescription="Hapus Source" android:src="@drawable/ic_close" app:tint="@color/sorot_text_secondary" />
+            </LinearLayout>
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvSources" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="6dp" />
+        </LinearLayout>
+
+        <!-- Audio Mixer Inspector -->
+        <LinearLayout android:id="@+id/panelAudio" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="10dp" android:visibility="gone">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:layout_marginBottom="6dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Audio" android:textColor="@color/sorot_text_primary" android:textSize="13sp" android:textStyle="bold" />
+                <TextView android:id="@+id/btnToggleNoiseSuppression" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_pill_good" android:paddingHorizontal="8dp" android:paddingVertical="2dp" android:text="Noise Suppression: ON" android:textColor="@color/sorot_status_good" android:textSize="10sp" />
+            </LinearLayout>
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvAudioMixer" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+        </LinearLayout>
+
+        <!-- Lagu & Soundboard Inspector -->
+        <LinearLayout android:id="@+id/panelLagu" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="10dp" android:visibility="gone">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Lagu &amp; Efek Suara" android:textColor="@color/sorot_text_primary" android:textSize="13sp" android:textStyle="bold" />
+            <TextView android:id="@+id/tvSfxStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Ketuk tombol di bawah untuk memutar efek suara langsung ke stream." android:textColor="@color/sorot_text_secondary" android:textSize="11.5sp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnOpenSfxPads" style="@style/Widget.SorotStudio.Button.Primary" android:layout_width="wrap_content" android:layout_height="36dp" android:layout_marginTop="10dp" android:insetTop="0dp" android:insetBottom="0dp" android:text="Buka Papan Efek Suara" android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- LIVE Chat Inspector -->
+        <LinearLayout android:id="@+id/panelChat" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/sorot_bg_chat_feed" android:orientation="vertical" android:padding="10dp" android:visibility="gone">
+            <TextView android:id="@+id/tvEmptyChat" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center" android:text="Obrolan LIVE akan muncul di sini saat siaran aktif." android:textColor="@color/sorot_text_secondary" android:textSize="12sp" />
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvChat" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:visibility="gone" />
+            <LinearLayout android:id="@+id/chatInputBar" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:gravity="center_vertical" android:orientation="horizontal">
+                <EditText android:id="@+id/etChatDraft" android:layout_width="0dp" android:layout_height="34dp" android:layout_weight="1" android:background="@drawable/bg_studio_card" android:hint="Kirim pesan ke LIVE Chat..." android:paddingHorizontal="10dp" android:singleLine="true" android:textColor="@color/sorot_text_primary" android:textColorHint="@color/sorot_text_secondary" android:textSize="12sp" />
+                <ImageButton android:id="@+id/btnSendChat" android:layout_width="34dp" android:layout_height="34dp" android:layout_marginStart="6dp" android:background="@drawable/bg_btn_crimson_pill" android:contentDescription="Kirim" android:src="@drawable/ic_send" app:tint="@color/sorot_text_primary" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Studio Modes, Layout, Goal & Top Gifters Inspector -->
+        <ScrollView android:id="@+id/panelStudio" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="10dp" android:visibility="gone">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Orientasi Kanvas &amp; Pratinjau" android:textColor="@color/sorot_text_primary" android:textSize="12.5sp" android:textStyle="bold" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:orientation="horizontal">
+                    <TextView android:id="@+id/btnLayoutLandscape" android:layout_width="wrap_content" android:layout_height="28dp" android:background="@drawable/bg_scene_pill_inactive" android:gravity="center" android:paddingHorizontal="10dp" android:text="16:9" android:textColor="@color/sorot_text_primary" android:textSize="11sp" />
+                    <TextView android:id="@+id/btnLayoutPortrait" android:layout_width="wrap_content" android:layout_height="28dp" android:layout_marginStart="6dp" android:background="@drawable/bg_btn_crimson_pill" android:gravity="center" android:paddingHorizontal="10dp" android:text="9:16" android:textColor="@color/sorot_text_primary" android:textSize="11sp" />
+                    <TextView android:id="@+id/btnLayoutDual" android:layout_width="wrap_content" android:layout_height="28dp" android:layout_marginStart="6dp" android:background="@drawable/bg_scene_pill_inactive" android:gravity="center" android:paddingHorizontal="10dp" android:text="Dual" android:textColor="@color/sorot_text_primary" android:textSize="11sp" />
+                    <TextView android:id="@+id/btnToggleMobileView" android:layout_width="wrap_content" android:layout_height="28dp" android:layout_marginStart="6dp" android:background="@drawable/bg_scene_pill_inactive" android:gravity="center" android:paddingHorizontal="10dp" android:text="Safe Zone" android:textColor="@color/sorot_text_secondary" android:textSize="11sp" />
+                </LinearLayout>
+
+                <TextView android:id="@+id/tvGoalSummary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Target LIVE · 0/100 Rose" android:textColor="@color/sorot_text_primary" android:textSize="12sp" android:textStyle="bold" />
+                <ProgressBar android:id="@+id/pbGoalProgress" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="6dp" android:layout_marginTop="4dp" android:max="100" android:progress="0" android:progressDrawable="@drawable/bg_progress_neon" />
+
+                <TextView android:id="@+id/tvTopGifters" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Belum ada gift masuk." android:textColor="@color/sorot_text_secondary" android:textSize="11.5sp" />
+            </LinearLayout>
+        </ScrollView>
+    </FrameLayout>
+
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/sorot_border_subtle" />
+
+    <!-- Iconic Bottom Studio Bar: Scene Switcher Pills (Active = Solid White) + Fade / Rekam / Start Streaming -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/sorot_bg_surface"
+        android:orientation="vertical"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="6dp">
+
+        <!-- Row 1: Scene Switcher Strip -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="32dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvScenePills"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/btnAddScenePill"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_marginStart="4dp"
+                android:background="@drawable/bg_scene_pill_inactive"
+                android:gravity="center"
+                android:text="+"
+                android:textColor="@color/sorot_text_primary"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Row 2: Fade + Rekam + Start Streaming -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:layout_marginTop="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btnCycleTransition"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:background="@drawable/bg_scene_pill_inactive"
+                android:gravity="center"
+                android:paddingHorizontal="12dp"
+                android:text="Fade"
+                android:textColor="@color/sorot_text_primary"
+                android:textSize="11.5sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/btnRecordPill"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_btn_rekam_pill"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingHorizontal="12dp">
+
+                <ImageView
+                    android:id="@+id/ivRecordDot"
+                    android:layout_width="10dp"
+                    android:layout_height="10dp"
+                    android:src="@drawable/ic_record"
+                    app:tint="@color/sorot_text_primary"
+                    android:contentDescription="@null" />
+
+                <TextView
+                    android:id="@+id/tvRecordLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:text="Rekam"
+                    android:textColor="@color/sorot_text_primary"
+                    android:textSize="11.5sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <LinearLayout
+                android:id="@+id/btnPrimaryLiveCta"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_cta_pill_glow"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingHorizontal="18dp">
+
+                <ImageView
+                    android:layout_width="15dp"
+                    android:layout_height="15dp"
+                    android:src="@drawable/ic_broadcast"
+                    app:tint="@color/sorot_text_primary"
+                    android:contentDescription="@null" />
+
+                <TextView
+                    android:id="@+id/tvPrimaryCtaLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="Start Streaming"
+                    android:textColor="@color/sorot_text_primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

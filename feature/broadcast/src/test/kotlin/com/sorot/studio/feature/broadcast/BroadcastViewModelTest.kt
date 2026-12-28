@@ -16,6 +16,7 @@ import com.sorot.studio.core.domain.usecase.CalculateHourlyDataUsageUseCase
 import com.sorot.studio.core.domain.usecase.EndBroadcastUseCase
 import com.sorot.studio.core.domain.usecase.FilterCommentUseCase
 import com.sorot.studio.core.media.FakeLiveStreamEngine
+import com.sorot.studio.core.media.ProcessStatsSampler
 import com.sorot.studio.core.network.interaction.InteractionSourceFactory
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -78,6 +79,7 @@ class BroadcastViewModelTest {
             historyRepository = historyRepo,
             endBroadcastUseCase = EndBroadcastUseCase(BuildLocalSummaryUseCase(), historyRepo),
             calculateHourlyDataUsageUseCase = CalculateHourlyDataUsageUseCase(),
+            processStatsSampler = ProcessStatsSampler(),
             timeProvider = fixedTime,
         )
 

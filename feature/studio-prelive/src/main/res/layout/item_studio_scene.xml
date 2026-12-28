@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/sceneRowRoot"
+    android:layout_width="match_parent"
+    android:layout_height="40dp"
+    android:layout_marginBottom="5dp"
+    android:background="@drawable/bg_studio_card"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="9dp">
+
+    <ImageView
+        android:id="@+id/ivSceneIcon"
+        android:layout_width="15dp"
+        android:layout_height="15dp"
+        android:src="@drawable/ic_layers"
+        app:tint="@color/sorot_text_secondary"
+        android:contentDescription="@null" />
+
+    <TextView
+        android:id="@+id/tvSceneName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="7dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/sorot_text_primary"
+        android:textSize="12.5sp" />
+
+    <TextView
+        android:id="@+id/tvSceneSourcesCount"
+        style="@style/TextAppearance.SorotStudio.Mono"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="4dp"
+        android:textColor="@color/sorot_text_secondary"
+        android:textSize="10.5sp" />
+
+    <ImageButton
+        android:id="@+id/btnDuplicateScene"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Duplikat adegan"
+        android:src="@drawable/ic_copy"
+        app:tint="@color/sorot_text_secondary" />
+
+    <ImageButton
+        android:id="@+id/btnDeleteScene"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Hapus adegan"
+        android:src="@drawable/ic_delete"
+        app:tint="@color/sorot_text_secondary" />
+</LinearLayout>

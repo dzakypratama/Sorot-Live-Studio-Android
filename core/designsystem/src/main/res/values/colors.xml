@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Cikoo / Pro Broadcast Studio Layered Slate Palette -->
+    <color name="sorot_bg_canvas">#11141B</color>
+    <color name="sorot_bg_workspace">#151922</color>
+    <color name="sorot_bg_surface">#1B202B</color>
+    <color name="sorot_bg_surface_elevated">#232938</color>
+    <color name="sorot_bg_surface_hover">#2B3244</color>
+    <color name="sorot_bg_chat_feed">#161A23</color>
+    <color name="sorot_frosted_charcoal">#E61B202B</color>
+    <color name="sorot_border_subtle">#2C3344</color>
+    <color name="sorot_border_strong">#3D465C</color>
+
+    <!-- Studio Signature Accents (Crimson + Cyan Audio + Steel Blue + Pure White Active Pill) -->
+    <color name="sorot_accent_primary">#E11D48</color>
+    <color name="sorot_accent_primary_hover">#C8183E</color>
+    <color name="sorot_accent_primary_soft">#2AE11D48</color>
+    <color name="sorot_accent_secondary">#1CC5DC</color>
+    <color name="sorot_accent_secondary_soft">#241CC5DC</color>
+    <color name="sorot_steel_blue">#3E6BA8</color>
+    <color name="sorot_rekam_slate">#36465E</color>
+    <color name="sorot_indigo_pulse">#6366F1</color>
+    <color name="sorot_gold_rank">#FFD24C</color>
+    <color name="sorot_silver_rank">#C5CDD8</color>
+    <color name="sorot_bronze_rank">#E09A6B</color>
+
+    <!-- Theme Switchable Surfaces -->
+    <color name="sorot_theme_hitam_bg">#11141B</color>
+    <color name="sorot_theme_abu_bg">#1F2430</color>
+    <color name="sorot_theme_pekat_bg">#000000</color>
+
+    <!-- Typography -->
+    <color name="sorot_text_primary">#F8FAFC</color>
+    <color name="sorot_text_secondary">#94A3B8</color>
+    <color name="sorot_text_muted">#64748B</color>
+    <color name="sorot_text_on_white">#11141B</color>
+
+    <!-- Telemetry & Status -->
+    <color name="sorot_status_good">#10B981</color>
+    <color name="sorot_status_good_soft">#2210B981</color>
+    <color name="sorot_status_warn">#F59E0B</color>
+    <color name="sorot_status_warn_bg">#24F59E0B</color>
+    <color name="sorot_overlay_scrim">#D90B0E14</color>
+</resources>

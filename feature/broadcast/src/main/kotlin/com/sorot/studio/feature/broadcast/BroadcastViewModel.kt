@@ -7,6 +7,7 @@ import com.sorot.studio.core.common.AppResult
 import com.sorot.studio.core.common.TimeProvider
 import com.sorot.studio.core.designsystem.components.StreamHealthLevel
 import com.sorot.studio.core.domain.error.AppError
+import com.sorot.studio.core.domain.model.ActivityType
 import com.sorot.studio.core.domain.model.BroadcastConfig
 import com.sorot.studio.core.domain.model.InteractionEvent
 import com.sorot.studio.core.domain.model.LiveComment
@@ -32,6 +33,7 @@ import com.sorot.studio.core.domain.usecase.CalculateHourlyDataUsageUseCase
 import com.sorot.studio.core.domain.usecase.EndBroadcastUseCase
 import com.sorot.studio.core.media.EngineState
 import com.sorot.studio.core.media.LiveStreamEngine
+import com.sorot.studio.core.media.ProcessStatsSampler
 import com.sorot.studio.core.media.ThermalPolicyEvaluator
 import com.sorot.studio.core.media.service.BroadcastForegroundService
 import com.sorot.studio.core.media.service.BroadcastServiceBus
@@ -53,10 +55,12 @@ import javax.inject.Inject
 data class BroadcastUiState(
     val broadcastId: String = UUID.randomUUID().toString(),
     val config: BroadcastConfig = BroadcastConfig(
-        title = "Siaran Langsung",
-        category = "Ngobrol Santai",
+        title = "",
+        category = "Just Chatting",
         destination = StreamDestination.LocalSimulator,
     ),
+    val creatorName: String? = null,
+    val creatorAvatarUrl: String? = null,
     val broadcastState: BroadcastState = BroadcastState.Idle,
     val telemetry: StreamTelemetry = StreamTelemetry(),
     val elapsedSeconds: Long = 0L,
@@ -94,6 +98,14 @@ data class BroadcastUiState(
 
     val shouldReduceMotion: Boolean
         get() = ThermalPolicyEvaluator.evaluate(telemetry.thermalLevel).shouldReduceMotion
+
+    /** One line shown under the top bar when something needs the creator's attention. */
+    val statusMessage: String?
+        get() = when (val state = broadcastState) {
+            is BroadcastState.Reconnecting -> "Connection lost. Reconnecting (${state.attempt}/${state.maxAttempts})..."
+            is BroadcastState.FatalError -> state.error.userMessage
+            else -> bannerWarning
+        }
 }
 
 @HiltViewModel
@@ -107,6 +119,7 @@ class BroadcastViewModel @Inject constructor(
     private val historyRepository: BroadcastHistoryRepository,
     private val endBroadcastUseCase: EndBroadcastUseCase,
     private val calculateHourlyDataUsageUseCase: CalculateHourlyDataUsageUseCase,
+    private val processStatsSampler: ProcessStatsSampler,
     private val timeProvider: TimeProvider,
 ) : ViewModel() {
 
@@ -122,6 +135,7 @@ class BroadcastViewModel @Inject constructor(
     private var totalCommentsCount: Int = 0
     private val timeline = mutableListOf<TelemetryPoint>()
     private var started = false
+    private var statsJob: Job? = null
 
     init {
         observeStateMachine()
@@ -143,6 +157,13 @@ class BroadcastViewModel @Inject constructor(
                 activeProfile = config.streamProfile,
                 estimatedMbPerHour = calculateHourlyDataUsageUseCase(config.streamProfile),
             )
+        }
+
+        viewModelScope.launch {
+            val session = authRepository.getCurrentSession()
+            _uiState.update {
+                it.copy(creatorName = session?.user?.displayName, creatorAvatarUrl = session?.user?.avatarUrl)
+            }
         }
 
         stateMachine.dispatch(BroadcastEvent.ConnectStream)
@@ -191,7 +212,7 @@ class BroadcastViewModel @Inject constructor(
                         }
                     }
                     EngineState.PAUSED_PREEMPTED -> {
-                        _uiState.update { it.copy(bannerWarning = "Kamera/Audio Dijeda Sementara") }
+                        _uiState.update { it.copy(bannerWarning = "Camera and audio paused") }
                     }
                     else -> Unit
                 }
@@ -206,26 +227,12 @@ class BroadcastViewModel @Inject constructor(
                     stateMachine.dispatch(BroadcastEvent.Fail(AppError.MediaError.ThermalCritical))
                     finishBroadcastNow()
                 } else if (thermalAction.shouldFallbackTo540p24fps) {
-                    warning = "Perangkat hangat — mode stabil aktif"
+                    warning = "Device is warm. Stable mode is on."
                 } else if (telemetry.onCellularNetwork) {
-                    warning = "Menggunakan data seluler"
+                    warning = "Streaming over mobile data"
                 }
-                val runtime = Runtime.getRuntime()
-                val usedMb = ((runtime.totalMemory() - runtime.freeMemory()) / (1024L * 1024L)).toInt().coerceAtLeast(80)
-                val maxMb = (runtime.maxMemory() / (1024L * 1024L)).toInt().coerceAtLeast(512)
                 val micNorm = ((telemetry.audioLevelDb + 60f) / 60f).coerceIn(0f, 1f)
                 workspaceController.syncMicMeter(micNorm, _uiState.value.isMicMuted)
-                workspaceController.updatePerformance(
-                    PerformanceMetrics(
-                        cpuUsagePercent = (24 + (telemetry.actualFps * 0.9f).toInt()).coerceIn(12, 96),
-                        memoryUsedMb = usedMb,
-                        memoryTotalMb = maxMb,
-                        fps = telemetry.actualFps.takeIf { it > 0f } ?: _uiState.value.activeProfile.fps.toFloat(),
-                        droppedFrames = telemetry.droppedFrames,
-                        bitrateKbps = telemetry.actualBitrateKbps,
-                        rttMs = telemetry.rttMs,
-                    ),
-                )
                 _uiState.update { it.copy(telemetry = telemetry, bannerWarning = warning) }
             }
         }
@@ -300,11 +307,12 @@ class BroadcastViewModel @Inject constructor(
                             senderName = event.senderName,
                             senderHandle = event.senderId.ifBlank { event.senderName.lowercase() },
                             coins = event.coinValue * event.quantity,
+                            giftCount = event.quantity,
                         )
                         workspaceController.appendActivity(
-                            type = "GIFT",
+                            type = ActivityType.GIFT,
                             actorName = event.senderName,
-                            detail = "mengirim ${event.giftName} x${event.quantity} (${event.coinValue * event.quantity} koin)",
+                            detail = "sent ${event.giftName} x${event.quantity}",
                         )
                         _uiState.update {
                             it.copy(
@@ -315,9 +323,9 @@ class BroadcastViewModel @Inject constructor(
                     }
                     is InteractionEvent.NewFollower -> {
                         workspaceController.appendActivity(
-                            type = "FOLLOW",
+                            type = ActivityType.FOLLOW,
                             actorName = event.displayName,
-                            detail = "mulai mengikuti Anda",
+                            detail = "followed you",
                         )
                         _uiState.update {
                             it.copy(newFollowers = it.newFollowers + 1, latestBannerEvent = event)
@@ -441,6 +449,31 @@ class BroadcastViewModel @Inject constructor(
     fun setShowOverlaySheet(show: Boolean) = _uiState.update { it.copy(showOverlaySheet = show) }
     fun setShowModerationSheet(show: Boolean) = _uiState.update { it.copy(showModerationSheet = show) }
     fun setShowStudioConsoleSheet(show: Boolean) = _uiState.update { it.copy(showStudioConsoleSheet = show) }
+
+    /** Starts real CPU/memory sampling while the broadcast screen is visible. */
+    fun startPerformanceMonitoring() {
+        if (statsJob?.isActive == true) return
+        statsJob = viewModelScope.launch {
+            processStatsSampler.statsFlow().collect { stats ->
+                val st = _uiState.value
+                workspaceController.updatePerformance(
+                    PerformanceMetrics(
+                        cpuUsagePercent = stats.cpuPercent,
+                        memoryUsedMb = stats.memoryMb,
+                        fps = st.telemetry.actualFps.takeIf { it > 0f } ?: st.activeProfile.fps.toFloat(),
+                        droppedFrames = st.telemetry.droppedFrames,
+                        bitrateKbps = st.telemetry.actualBitrateKbps,
+                        rttMs = st.telemetry.rttMs,
+                    ),
+                )
+            }
+        }
+    }
+
+    fun stopPerformanceMonitoring() {
+        statsJob?.cancel()
+        statsJob = null
+    }
 
     fun finishBroadcastNow() {
         viewModelScope.launch {

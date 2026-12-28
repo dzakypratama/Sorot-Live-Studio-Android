@@ -1,6 +1,6 @@
 plugins {
     alias(libs.plugins.sorot.android.library)
-    alias(libs.plugins.sorot.android.compose)
+    alias(libs.plugins.sorot.android.views)
 }
 
 android {
@@ -12,5 +12,5 @@ dependencies {
 
     testImplementation(libs.junit4)
     androidTestImplementation(libs.androidx.test.ext.junit)
-    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+    androidTestImplementation(libs.androidx.test.espresso)
 }

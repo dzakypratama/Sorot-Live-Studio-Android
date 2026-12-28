@@ -1,27 +1,27 @@
 package com.sorot.studio.core.domain.model
 
 enum class CanvasLayoutMode(val label: String) {
-    PORTRAIT("Potret 9:16"),
-    LANDSCAPE("Lanskap 16:9"),
-    DUAL_LAYOUT("Tata Letak Ganda"),
+    LANDSCAPE("Landscape 16:9"),
+    PORTRAIT("Portrait 9:16"),
+    DUAL_LAYOUT("Dual layout"),
 }
 
 enum class SceneTransitionType(val label: String) {
     FADE("Fade"),
-    SLIDE("Geser"),
-    CUT("Potong"),
+    SLIDE("Slide"),
+    CUT("Cut"),
 }
 
 enum class SourceType(val label: String) {
     CAMERA("Camera"),
-    GAME_CAPTURE("Game Capture"),
-    SCREEN_CAPTURE("Display Capture"),
+    GAME_CAPTURE("Game capture"),
+    SCREEN_CAPTURE("Display capture"),
     IMAGE_LOGO("Image"),
     TEXT_OVERLAY("Text"),
-    BROWSER_SOURCE("Browser Source"),
-    LIVE_GOAL_WIDGET("LIVE Goal Widget"),
-    CHAT_BOX_WIDGET("Chat Overlay"),
-    FRAME_EFFECT("Frame Effect"),
+    BROWSER_SOURCE("Browser source"),
+    LIVE_GOAL_WIDGET("LIVE goal"),
+    CHAT_BOX_WIDGET("Chat box"),
+    FRAME_EFFECT("Frame"),
 }
 
 data class SceneSource(
@@ -50,23 +50,23 @@ data class StudioScene(
 
 enum class AudioChannelId(val label: String) {
     MIC("Microphone"),
-    SPEAKER_SYSTEM("System Audio"),
-    MEDIA_BGM("Alerts / Widgets"),
+    SPEAKER_SYSTEM("System audio"),
+    MEDIA_BGM("Media & alerts"),
 }
 
 enum class MultiGuestLayout(val label: String) {
     SOLO("Solo"),
-    BATTLE_1V1("1v1 Battle"),
-    GRID_4("4-Guest Grid"),
-    GRID_6("6-Guest Grid"),
+    BATTLE_1V1("1v1"),
+    GRID_4("Grid 4"),
+    GRID_6("Grid 6"),
 }
 
 data class AudioChannelState(
     val id: AudioChannelId,
     val label: String = id.label,
-    val volume: Float = 0.85f,
+    val volume: Float = 1.0f,
     val muted: Boolean = false,
-    val levelNormalized: Float = 0.25f,
+    val levelNormalized: Float = 0f,
     val noiseSuppression: Boolean = true,
     val echoCancellation: Boolean = true,
 )
@@ -74,7 +74,6 @@ data class AudioChannelState(
 data class SoundEffectPad(
     val id: String,
     val label: String,
-    val emoji: String,
 )
 
 enum class CoHostStatus {
@@ -98,9 +97,9 @@ data class GifterRankEntry(
 )
 
 data class MonetizationGoal(
-    val title: String = "Target Mawar Malam Ini",
-    val giftName: String = "Mawar",
-    val currentCount: Int = 42,
+    val title: String = "LIVE goal",
+    val giftName: String = "Rose",
+    val currentCount: Int = 0,
     val targetCount: Int = 100,
     val enabled: Boolean = true,
 ) {
@@ -109,17 +108,13 @@ data class MonetizationGoal(
 }
 
 data class PerformanceMetrics(
-    val cpuUsagePercent: Int = 24,
-    val memoryUsedMb: Int = 312,
-    val memoryTotalMb: Int = 4096,
-    val fps: Float = 30.0f,
+    val cpuUsagePercent: Int = 0,
+    val memoryUsedMb: Int = 0,
+    val fps: Float = 0f,
     val droppedFrames: Int = 0,
-    val bitrateKbps: Int = 2800,
-    val rttMs: Long = 36L,
-) {
-    val memoryUsagePercent: Int
-        get() = if (memoryTotalMb <= 0) 0 else ((memoryUsedMb * 100) / memoryTotalMb).coerceIn(0, 100)
-}
+    val bitrateKbps: Int = 0,
+    val rttMs: Long = 0L,
+)
 
 data class HighlightClip(
     val id: String,
@@ -134,12 +129,18 @@ data class RecordingState(
     val highlights: List<HighlightClip> = emptyList(),
 )
 
+enum class ActivityType {
+    GIFT,
+    FOLLOW,
+    SHARE,
+}
+
 data class ActivityFeedEntry(
     val id: String,
-    val type: String,
+    val type: ActivityType,
     val actorName: String,
     val detail: String,
-    val timestampLabel: String,
+    val timestampEpochMs: Long,
 )
 
 data class StudioWorkspaceState(
@@ -156,8 +157,8 @@ data class StudioWorkspaceState(
     val pollActiveQuestion: String? = null,
     val treasureBoxActive: Boolean = false,
     val screenshotCount: Int = 0,
-    val liveTopic: String = "Ngobrol & Q&A Sore Ini",
-    val liveDescription: String = "Tanya jawab langsung, bahas setup live streaming Android 9:16.",
+    val liveTopic: String = "",
+    val liveDescription: String = "",
     val audioChannels: List<AudioChannelState> = emptyList(),
     val soundEffects: List<SoundEffectPad> = emptyList(),
     val lastTriggeredSfxLabel: String? = null,
