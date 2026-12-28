@@ -45,7 +45,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import coil.compose.AsyncImage
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -108,7 +110,7 @@ fun PreLiveStudioScreen(
             elapsedSeconds = 0L,
             title = state.title,
             category = state.category,
-            hasThumbnail = state.thumbnailUri != null,
+            thumbnailUri = state.thumbnailUri,
             isMicMuted = state.isMicMuted,
             comments = previewComments,
             chatDraft = preLiveChatDraft,
@@ -191,11 +193,20 @@ fun PreLiveStudioScreen(
                             contentPadding = PaddingValues(0.dp),
                         ) {
                             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                                Icon(
-                                    imageVector = Icons.Rounded.Image,
-                                    contentDescription = "Pilih Cover",
-                                    tint = if (state.thumbnailUri != null) SorotColors.StatusGood else SorotColors.TextSecondary,
-                                )
+                                if (!state.thumbnailUri.isNullOrBlank()) {
+                                    AsyncImage(
+                                        model = state.thumbnailUri,
+                                        contentDescription = "Preview Sampul",
+                                        contentScale = ContentScale.Crop,
+                                        modifier = Modifier.fillMaxSize(),
+                                    )
+                                } else {
+                                    Icon(
+                                        imageVector = Icons.Rounded.Image,
+                                        contentDescription = "Pilih Cover",
+                                        tint = SorotColors.TextSecondary,
+                                    )
+                                }
                             }
                         }
                         OutlinedTextField(

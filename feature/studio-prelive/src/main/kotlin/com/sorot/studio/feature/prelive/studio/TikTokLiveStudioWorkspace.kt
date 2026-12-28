@@ -35,6 +35,7 @@ import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.automirrored.rounded.VolumeOff
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.AddPhotoAlternate
 import androidx.compose.material.icons.rounded.ArrowDownward
 import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.material.icons.rounded.AutoAwesome
@@ -57,6 +58,7 @@ import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.MicOff
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Notifications
+import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Poll
 import androidx.compose.material.icons.rounded.Screenshot
 import androidx.compose.material.icons.rounded.Settings
@@ -104,6 +106,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
 import com.sorot.studio.core.common.SorotFormatters
 import com.sorot.studio.core.designsystem.R as DesignR
 import com.sorot.studio.core.designsystem.theme.SorotColors
@@ -134,7 +137,7 @@ fun TikTokLiveStudioShell(
     elapsedSeconds: Long,
     title: String,
     category: String,
-    hasThumbnail: Boolean,
+    thumbnailUri: String? = null,
     isMicMuted: Boolean,
     comments: List<LiveComment>,
     chatDraft: String,
@@ -235,7 +238,7 @@ fun TikTokLiveStudioShell(
                         LiveInfoHeaderBar(
                             title = title,
                             category = category,
-                            hasThumbnail = hasThumbnail,
+                            thumbnailUri = thumbnailUri,
                             onEditClick = onEditLiveInfo,
                         )
                         HorizontalDivider(thickness = 1.dp, color = SorotColors.BorderSubtle)
@@ -492,21 +495,27 @@ private fun StudioTopNavBar(
             TopQuickActionButton(Icons.Rounded.Draw, "Draw", drawModeEnabled, onToggleDraw)
         }
 
-        // Right: Brand Avatar + Notification + Settings + Right Panel Toggle
+        // Right: Creator Profile Badge + Notification + Settings + Right Panel Toggle
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            Image(
-                painter = painterResource(id = DesignR.drawable.ic_brand_logo),
-                contentDescription = "Creator Avatar",
-                contentScale = ContentScale.Crop,
+            Box(
                 modifier = Modifier
                     .size(24.dp)
                     .clip(CircleShape)
-                    .border(1.dp, SorotColors.AccentPrimary, CircleShape)
+                    .background(SorotColors.BgSurfaceHover)
+                    .border(1.dp, SorotColors.BorderSubtle, CircleShape)
                     .clickable(onClick = onOpenSettings),
-            )
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Person,
+                    contentDescription = "Profil Kreator",
+                    tint = SorotColors.TextPrimary,
+                    modifier = Modifier.size(15.dp),
+                )
+            }
             IconButton(onClick = onOpenSettings, modifier = Modifier.size(30.dp)) {
                 Icon(Icons.Rounded.Notifications, contentDescription = "Notifikasi", tint = SorotColors.TextSecondary, modifier = Modifier.size(17.dp))
             }
@@ -831,34 +840,47 @@ private fun LeftProductionPanel(
 private fun LiveInfoHeaderBar(
     title: String,
     category: String,
-    hasThumbnail: Boolean,
+    thumbnailUri: String?,
     onEditClick: () -> Unit,
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(56.dp)
+            .height(58.dp)
             .background(SorotColors.BgSurface)
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        // 40x40dp cover thumbnail (4dp radius) — displays Brand Logo by default
+        // 42x42dp Creator Stream Cover Thumbnail (shows creator's chosen photo, or clean placeholder)
         Box(
             modifier = Modifier
-                .size(40.dp)
-                .clip(RoundedCornerShape(4.dp))
-                .background(SorotColors.BgCanvas)
-                .border(1.dp, if (hasThumbnail) SorotColors.StatusGood else SorotColors.BorderSubtle, RoundedCornerShape(4.dp))
+                .size(42.dp)
+                .clip(RoundedCornerShape(6.dp))
+                .background(SorotColors.BgSurfaceHover)
+                .border(
+                    width = 1.dp,
+                    color = if (!thumbnailUri.isNullOrBlank()) SorotColors.StatusGood.copy(alpha = 0.6f) else SorotColors.BorderSubtle,
+                    shape = RoundedCornerShape(6.dp),
+                )
                 .clickable(onClick = onEditClick),
             contentAlignment = Alignment.Center,
         ) {
-            Image(
-                painter = painterResource(id = DesignR.drawable.ic_brand_logo),
-                contentDescription = "Cover",
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize(),
-            )
+            if (!thumbnailUri.isNullOrBlank()) {
+                AsyncImage(
+                    model = thumbnailUri,
+                    contentDescription = "Sampul Siaran",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize(),
+                )
+            } else {
+                Icon(
+                    imageVector = Icons.Rounded.AddPhotoAlternate,
+                    contentDescription = "Pilih Sampul Siaran",
+                    tint = SorotColors.TextSecondary,
+                    modifier = Modifier.size(19.dp),
+                )
+            }
         }
 
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {

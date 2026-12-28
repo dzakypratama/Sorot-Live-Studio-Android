@@ -46,6 +46,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import coil.compose.AsyncImage
 import com.sorot.studio.core.designsystem.R as DesignR
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -248,16 +249,24 @@ fun AccountSettingsSection(
                     modifier = Modifier
                         .size(48.dp)
                         .clip(CircleShape)
-                        .background(SorotColors.BgCanvas)
-                        .border(1.dp, SorotColors.AccentPrimary, CircleShape),
+                        .background(SorotColors.BgSurfaceHover)
+                        .border(1.dp, SorotColors.BorderSubtle, CircleShape),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Image(
-                        painter = painterResource(id = DesignR.drawable.ic_brand_logo),
-                        contentDescription = "Avatar Brand",
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize(),
-                    )
+                    if (!session.user.avatarUrl.isNullOrBlank()) {
+                        AsyncImage(
+                            model = session.user.avatarUrl,
+                            contentDescription = "Foto Profil TikTok",
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    } else {
+                        Text(
+                            text = session.user.displayName.take(1).uppercase(),
+                            style = MaterialTheme.typography.titleLarge,
+                            color = SorotColors.TextPrimary,
+                        )
+                    }
                 }
                 Column(modifier = Modifier.weight(1f)) {
                     Row(

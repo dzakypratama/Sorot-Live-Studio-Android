@@ -68,7 +68,7 @@ fun LiveBroadcastScreen(
             elapsedSeconds = state.elapsedSeconds,
             title = state.config.title,
             category = state.config.category,
-            hasThumbnail = state.config.thumbnailUri != null,
+            thumbnailUri = state.config.thumbnailUri,
             isMicMuted = state.isMicMuted,
             comments = state.comments,
             chatDraft = state.hostCommentDraft,

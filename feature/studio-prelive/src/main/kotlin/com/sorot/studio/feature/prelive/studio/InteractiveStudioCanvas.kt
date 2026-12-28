@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -39,6 +40,7 @@ import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.SportsEsports
@@ -62,6 +64,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -555,16 +559,21 @@ private fun DraggableBoundingBoxSource(
                 SourceType.TEXT_OVERLAY -> {
                     Box(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(4.dp))
-                            .background(Color.Black.copy(alpha = 0.65f))
-                            .padding(horizontal = 10.dp, vertical = 5.dp),
+                            .widthIn(max = (210 * source.scale).coerceIn(130f, 260f).dp)
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(Color(0xCC101116))
+                            .border(1.dp, Color.White.copy(alpha = 0.14f), RoundedCornerShape(8.dp))
+                            .padding(horizontal = 12.dp, vertical = 6.dp),
                     ) {
                         Text(
                             text = source.contentText.ifBlank { source.name },
                             style = MaterialTheme.typography.titleSmall.copy(
-                                fontSize = (13f * source.scale).coerceIn(10f, 24f).sp,
+                                fontSize = (12.5f * source.scale).coerceIn(10f, 20f).sp,
+                                fontWeight = FontWeight.SemiBold,
                             ),
                             color = SorotColors.TextPrimary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }
@@ -572,27 +581,54 @@ private fun DraggableBoundingBoxSource(
                 SourceType.LIVE_GOAL_WIDGET -> {
                     Column(
                         modifier = Modifier
-                            .width((150 * source.scale).coerceIn(110f, 220f).dp)
-                            .clip(RoundedCornerShape(6.dp))
-                            .background(SorotColors.BgSurface.copy(alpha = 0.86f))
-                            .border(1.dp, SorotColors.AccentPrimary.copy(alpha = 0.7f), RoundedCornerShape(6.dp))
-                            .padding(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                            .width((178 * source.scale).coerceIn(140f, 230f).dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(Color(0xD9161822))
+                            .border(1.dp, SorotColors.BorderSubtle, RoundedCornerShape(10.dp))
+                            .padding(horizontal = 10.dp, vertical = 8.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Icon(Icons.Rounded.Star, contentDescription = null, tint = SorotColors.StatusWarn, modifier = Modifier.size(13.dp))
-                            Text(monetizationGoal.title, style = MaterialTheme.typography.labelSmall, color = SorotColors.TextPrimary, maxLines = 1)
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(5.dp),
+                                modifier = Modifier.weight(1f),
+                            ) {
+                                Icon(
+                                    Icons.Rounded.Star,
+                                    contentDescription = null,
+                                    tint = SorotColors.StatusWarn,
+                                    modifier = Modifier.size(13.dp),
+                                )
+                                Text(
+                                    text = monetizationGoal.title,
+                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                                    color = SorotColors.TextPrimary,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = "${monetizationGoal.currentCount}/${monetizationGoal.targetCount}",
+                                style = SorotMonoStyles.TelemetryCompact,
+                                color = SorotColors.AccentSecondary,
+                            )
                         }
                         LinearProgressIndicator(
                             progress = { monetizationGoal.progress },
-                            modifier = Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(999.dp)),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(5.dp)
+                                .clip(RoundedCornerShape(999.dp)),
                             color = SorotColors.AccentPrimary,
-                            trackColor = SorotColors.BgSurfaceHover,
-                        )
-                        Text(
-                            text = "${monetizationGoal.currentCount}/${monetizationGoal.targetCount} ${monetizationGoal.giftName}",
-                            style = SorotMonoStyles.TelemetryCompact,
-                            color = SorotColors.AccentSecondary,
+                            trackColor = Color(0xFF2B2D38),
+                            gapSize = 0.dp,
+                            drawStopIndicator = {},
                         )
                     }
                 }
@@ -750,12 +786,20 @@ private fun MobileViewerSafeZoneOverlay(liveTopic: String) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(5.dp),
             ) {
-                Image(
-                    painter = painterResource(id = DesignR.drawable.ic_brand_logo),
-                    contentDescription = "Host Logo",
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.size(20.dp).clip(CircleShape),
-                )
+                Box(
+                    modifier = Modifier
+                        .size(20.dp)
+                        .clip(CircleShape)
+                        .background(SorotColors.BgSurfaceHover),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Person,
+                        contentDescription = "Host Avatar",
+                        tint = SorotColors.TextPrimary,
+                        modifier = Modifier.size(13.dp),
+                    )
+                }
                 Text(liveTopic.take(16), style = MaterialTheme.typography.labelSmall, color = Color.White)
             }
             Box(
