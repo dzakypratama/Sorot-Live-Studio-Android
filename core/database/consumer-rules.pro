@@ -1,0 +1,1 @@
+-keep class com.sorot.studio.core.database.** { *; }

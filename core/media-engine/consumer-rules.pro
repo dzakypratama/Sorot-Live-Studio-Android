@@ -1,0 +1,2 @@
+-keep class com.pedro.** { *; }
+-keep class com.sorot.studio.core.media.** { *; }
