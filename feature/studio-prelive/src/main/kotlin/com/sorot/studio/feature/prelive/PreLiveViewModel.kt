@@ -327,21 +327,13 @@ class PreLiveViewModel @Inject constructor(
         viewModelScope.launch {
             val s = _uiState.value
             val destination: StreamDestination = when {
-                s.useLocalSimulator && s.isDebugBuild -> StreamDestination.LocalSimulator
-                s.savedTikTokDestination != null -> s.savedTikTokDestination
-                else -> {
-                    _uiState.update {
-                        it.copy(
-                            validationError = "Tautkan Server URL & Stream Key TikTok LIVE terlebih dahulu.",
-                            showDestinationSheet = true,
-                        )
-                    }
-                    return@launch
-                }
+                s.savedTikTokDestination != null && !s.useLocalSimulator -> s.savedTikTokDestination
+                else -> StreamDestination.LocalSimulator
             }
 
+            val effectiveTitle = s.title.trim().ifEmpty { "LIVE Studio" }
             val config = BroadcastConfig(
-                title = s.title,
+                title = effectiveTitle,
                 category = s.category,
                 thumbnailUri = s.thumbnailUri,
                 privacy = s.privacy,

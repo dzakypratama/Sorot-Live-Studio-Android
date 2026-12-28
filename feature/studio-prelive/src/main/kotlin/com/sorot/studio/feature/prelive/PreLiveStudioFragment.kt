@@ -107,9 +107,7 @@ class PreLiveStudioFragment : Fragment() {
                     viewModel.uiState,
                     viewModel.workspaceController.state,
                 ) { state, workspace -> state to workspace }.collect { (state, workspace) ->
-                    val needsDestination = state.savedTikTokDestination == null && !state.useLocalSimulator
                     val statusMessage = state.validationError
-                        ?: if (needsDestination) "Tambahkan Stream Key TikTok LIVE di Pengaturan untuk mulai siaran." else null
 
                     shellController.render(
                         workspace = workspace,
@@ -239,10 +237,24 @@ class PreLiveStudioFragment : Fragment() {
             sb.etBridgeWssUrl.setText(state.bridgeWssUrlInput)
             sb.etBridgeWssUrl.doAfterTextChanged { viewModel.onBridgeWssChanged(it?.toString().orEmpty()) }
 
-            sb.rowSimulator.isVisible = state.isDebugBuild
-            sb.switchLocalSimulator.isChecked = state.useLocalSimulator
+            sb.rowSimulator.isVisible = true
+            sb.switchLocalSimulator.isChecked = state.useLocalSimulator || state.savedTikTokDestination == null
             sb.switchLocalSimulator.setOnCheckedChangeListener { _, isChecked ->
                 viewModel.onUseSimulatorToggled(isChecked)
+            }
+            sb.btnOpenTikTokAppCast.setOnClickListener {
+                val pm = requireContext().packageManager
+                val launchIntent = pm.getLaunchIntentForPackage("com.ss.android.ugc.trill")
+                    ?: pm.getLaunchIntentForPackage("com.zhiliaoapp.musically")
+                if (launchIntent != null) {
+                    startActivity(launchIntent)
+                } else {
+                    val webIntent = android.content.Intent(
+                        android.content.Intent.ACTION_VIEW,
+                        android.net.Uri.parse("https://www.tiktok.com/live"),
+                    )
+                    startActivity(webIntent)
+                }
             }
             sb.btnTestConnection.setOnClickListener { viewModel.testTikTokRtmpConnection() }
             sb.btnSaveDestination.setOnClickListener { viewModel.saveTikTokDestination() }

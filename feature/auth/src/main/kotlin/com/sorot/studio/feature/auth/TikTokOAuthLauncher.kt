@@ -34,15 +34,44 @@ object TikTokAuthCallbackBus {
 
 @Singleton
 class TikTokOAuthLauncher @Inject constructor(
-    @Named("tiktok_client_key") private val clientKey: String,
+    @Named("tiktok_client_key") private val buildClientKey: String,
     @Named("tiktok_redirect_uri") private val redirectUri: String,
 ) {
+    private fun resolveClientKey(context: Context?): String {
+        val saved = context
+            ?.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            ?.getString(KEY_CUSTOM_CLIENT_KEY, null)
+            ?.trim()
+            .orEmpty()
+        return if (saved.isNotEmpty()) saved else buildClientKey.trim()
+    }
+
+    fun saveCustomClientKey(context: Context, key: String) {
+        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .edit()
+            .putString(KEY_CUSTOM_CLIENT_KEY, key.trim())
+            .apply()
+    }
+
+    fun getEffectiveClientKey(context: Context?): String = resolveClientKey(context)
+
+    fun hasValidClientKey(context: Context? = null): Boolean {
+        val key = resolveClientKey(context)
+        if (key.length < 8) return false
+        val lower = key.lowercase()
+        return !lower.contains("placeholder") &&
+            !lower.startsWith("your_") &&
+            !lower.contains("example") &&
+            !lower.contains("changeme")
+    }
+
     fun launch(activity: Activity, challenge: PkceChallenge) {
+        val effectiveKey = resolveClientKey(activity)
         val scopeCsv = REQUESTED_SCOPES.joinToString(",")
         val launchedViaSdk = runCatching {
             val authApi = AuthApi(activity = activity)
             val request = AuthRequest(
-                clientKey = clientKey,
+                clientKey = effectiveKey,
                 scope = scopeCsv,
                 redirectUri = redirectUri,
                 codeVerifier = challenge.codeVerifier,
@@ -55,12 +84,13 @@ class TikTokOAuthLauncher @Inject constructor(
         }.getOrDefault(false)
 
         if (!launchedViaSdk) {
-            launchViaChromeCustomTabs(activity, scopeCsv, challenge)
+            launchViaChromeCustomTabs(activity, effectiveKey, scopeCsv, challenge)
         }
     }
 
     private fun launchViaChromeCustomTabs(
         context: Context,
+        effectiveKey: String,
         scopeCsv: String,
         challenge: PkceChallenge,
     ) {
@@ -68,7 +98,7 @@ class TikTokOAuthLauncher @Inject constructor(
             .scheme("https")
             .authority("www.tiktok.com")
             .path("/v2/auth/authorize/")
-            .appendQueryParameter("client_key", clientKey)
+            .appendQueryParameter("client_key", effectiveKey)
             .appendQueryParameter("scope", scopeCsv)
             .appendQueryParameter("response_type", "code")
             .appendQueryParameter("redirect_uri", redirectUri)
@@ -84,6 +114,9 @@ class TikTokOAuthLauncher @Inject constructor(
     }
 
     companion object {
+        private const val PREFS_NAME = "sorot_tiktok_oauth_prefs"
+        private const val KEY_CUSTOM_CLIENT_KEY = "custom_client_key"
+
         val REQUESTED_SCOPES = listOf(
             "user.info.basic",
             "user.info.profile",

@@ -4,12 +4,16 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.EditText
+import android.widget.LinearLayout
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.sorot.studio.core.designsystem.theme.SorotColors
 import com.sorot.studio.feature.auth.databinding.FragmentTiktokAuthBinding
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
@@ -54,6 +58,9 @@ class TikTokAuthFragment : Fragment() {
         binding.btnDemoLogin.setOnClickListener {
             viewModel.signInWithDemoAccount()
         }
+        binding.btnConfigureClientKey.setOnClickListener {
+            showClientKeyDialog()
+        }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -69,16 +76,54 @@ class TikTokAuthFragment : Fragment() {
                     if (binding.cbGuidelines.isChecked != state.guidelinesAccepted) {
                         binding.cbGuidelines.isChecked = state.guidelinesAccepted
                     }
-                    binding.tvErrorMessage.isVisible = state.errorMessage != null
-                    binding.tvErrorMessage.text = state.errorMessage.orEmpty()
+                    val feedback = state.errorMessage ?: state.infoMessage
+                    binding.tvErrorMessage.isVisible = feedback != null
+                    binding.tvErrorMessage.text = feedback.orEmpty()
+                    binding.tvErrorMessage.setTextColor(
+                        if (state.errorMessage != null) SorotColors.AccentPrimary else SorotColors.StatusGood,
+                    )
                     binding.btnTikTokLogin.isEnabled = !state.isLoading
-                    binding.btnTikTokLogin.text = if (state.isLoading) "" else "Masuk dengan TikTok"
+                    val hasRealKey = activity?.let(viewModel::hasValidTikTokClientKey) == true
+                    binding.btnTikTokLogin.text = when {
+                        state.isLoading -> ""
+                        hasRealKey -> "Masuk dengan TikTok"
+                        else -> "Mulai Sorot LIVE Studio"
+                    }
                     binding.pbLoading.isVisible = state.isLoading
-                    binding.btnDemoLogin.isVisible = state.isDebugBuild
+                    binding.btnDemoLogin.isVisible = true
                     binding.btnDemoLogin.isEnabled = !state.isLoading
                 }
             }
         }
+    }
+
+    private fun showClientKeyDialog() {
+        val act = activity ?: return
+        val currentKey = viewModel.getCurrentClientKeyForDisplay(act)
+        val container = LinearLayout(act).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(48, 20, 48, 8)
+        }
+        val input = EditText(act).apply {
+            hint = "Tempel Client Key dari developers.tiktok.com"
+            setText(if (currentKey.contains("placeholder", ignoreCase = true)) "" else currentKey)
+            setTextColor(SorotColors.TextPrimary)
+            setHintTextColor(SorotColors.TextSecondary)
+        }
+        container.addView(input)
+
+        MaterialAlertDialogBuilder(act)
+            .setTitle("Konfigurasi TikTok Client Key")
+            .setMessage(
+                "Untuk login OAuth resmi TikTok, masukkan Client Key aplikasi yang terdaftar di TikTok for Developers (Login Kit). " +
+                    "Kosongkan jika ingin langsung memakai mode Studio RTMP/RTMPS tanpa OAuth.",
+            )
+            .setView(container)
+            .setNegativeButton("Batal", null)
+            .setPositiveButton("Simpan") { _, _ ->
+                viewModel.saveCustomTikTokClientKey(act, input.text.toString())
+            }
+            .show()
     }
 
     override fun onDestroyView() {

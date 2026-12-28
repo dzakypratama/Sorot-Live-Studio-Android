@@ -301,9 +301,19 @@
                 android:layout_width="match_parent"
                 android:layout_height="46dp"
                 android:layout_marginTop="10dp"
-                android:text="Coba Mode Demo Kreator (Debug)"
-                android:visibility="gone"
+                android:text="Masuk Studio Langsung (RTMP / Stream Key)"
                 app:cornerRadius="12dp" />
+
+            <TextView
+                android:id="@+id/btnConfigureClientKey"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:paddingVertical="6dp"
+                android:text="Pengembang? Atur TikTok Client Key (OAuth)"
+                android:textColor="@color/sorot_accent_secondary"
+                android:textSize="12sp" />
         </LinearLayout>
     </LinearLayout>
 </ScrollView>

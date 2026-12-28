@@ -90,11 +90,46 @@ class AuthViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null) }
             preferencesRepository.setGuidelinesAccepted(true, true)
+            if (!oAuthLauncher.hasValidClientKey(activity)) {
+                // Prevent sending placeholder client_key to TikTok OAuth (which causes TikTok client_key error).
+                // Enter Creator Studio directly so user can stream via TikTok LIVE Custom RTMP/RTMPS immediately.
+                when (val res = signInWithTikTokUseCase.signInDemo()) {
+                    is AppResult.Success -> _uiState.update {
+                        it.copy(
+                            isLoading = false,
+                            infoMessage = "Masuk Studio Langsung (siap pakai TikTok LIVE Custom RTMP/RTMPS).",
+                        )
+                    }
+                    is AppResult.Failure -> _uiState.update {
+                        it.copy(isLoading = false, errorMessage = res.error.userMessage)
+                    }
+                }
+                return@launch
+            }
             val challenge = signInWithTikTokUseCase.prepareOAuthChallenge()
             oAuthLauncher.launch(activity, challenge)
             _uiState.update { it.copy(isLoading = false) }
         }
     }
+
+    fun hasValidTikTokClientKey(activity: Activity): Boolean = oAuthLauncher.hasValidClientKey(activity)
+
+    fun saveCustomTikTokClientKey(activity: Activity, key: String) {
+        oAuthLauncher.saveCustomClientKey(activity, key)
+        _uiState.update {
+            it.copy(
+                errorMessage = null,
+                infoMessage = if (oAuthLauncher.hasValidClientKey(activity)) {
+                    "TikTok Client Key tersimpan. Ketuk Masuk dengan TikTok untuk OAuth resmi."
+                } else {
+                    "Client Key direset ke mode Studio Langsung."
+                },
+            )
+        }
+    }
+
+    fun getCurrentClientKeyForDisplay(activity: Activity): String =
+        oAuthLauncher.getEffectiveClientKey(activity)
 
     fun signInWithDemoAccount() {
         val current = _uiState.value
