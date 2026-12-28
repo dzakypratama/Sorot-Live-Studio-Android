@@ -30,6 +30,13 @@
 # SLF4J optional static binder (transitive from SDK)
 -dontwarn org.slf4j.impl.StaticLoggerBinder
 
+# Keep custom Android XML Views inflated from layout XML
+-keep class com.sorot.studio.**View {
+    public <init>(android.content.Context);
+    public <init>(android.content.Context, android.util.AttributeSet);
+    public <init>(android.content.Context, android.util.AttributeSet, int);
+}
+
 # Strip verbose debug logs in release to avoid leaking sensitive data
 -assumenosideeffects class android.util.Log {
     public static int v(...);
