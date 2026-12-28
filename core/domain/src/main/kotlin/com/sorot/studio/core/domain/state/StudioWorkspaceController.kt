@@ -471,7 +471,7 @@ class StudioWorkspaceController @Inject constructor() {
             name = "Gameplay",
             transition = SceneTransitionType.FADE,
             sources = listOf(
-                cameraSource().copy(id = "src-camera-1", name = "Display Capture", type = SourceType.SCREEN_CAPTURE),
+                cameraSource().copy(id = "src-camera-1", name = "Tangkap Layar HP", type = SourceType.SCREEN_CAPTURE),
             ),
         )
         val facecam = StudioScene(
@@ -496,8 +496,8 @@ class StudioWorkspaceController @Inject constructor() {
             scenes = listOf(startingSoon, gameplay, facecam, brb, ending),
             activeSceneId = gameplay.id,
             audioChannels = listOf(
-                AudioChannelState(AudioChannelId.MIC, label = "Mic/Aux", volume = 0.85f),
-                AudioChannelState(AudioChannelId.SPEAKER_SYSTEM, label = "Desktop Audio", volume = 0.72f),
+                AudioChannelState(AudioChannelId.MIC, label = "Mikrofon HP", volume = 0.85f),
+                AudioChannelState(AudioChannelId.SPEAKER_SYSTEM, label = "Audio Internal", volume = 0.72f),
                 AudioChannelState(AudioChannelId.MEDIA_BGM, label = "Media & Lagu", volume = 0.60f),
             ),
             soundEffects = listOf(

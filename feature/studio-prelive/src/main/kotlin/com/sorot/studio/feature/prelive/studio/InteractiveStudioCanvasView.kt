@@ -351,17 +351,31 @@ class InteractiveStudioCanvasView @JvmOverloads constructor(
         }
 
         private fun drawMonitorStatusPill(canvas: Canvas, w: Float) {
-            val label = if (isLiveNow) "ON AIR" else "STANDBY · 60 FPS"
+            // Top-Left: Broadcast ON AIR / STANDBY pill
+            val statusLabel = if (isLiveNow) "ON AIR" else "STANDBY"
             badgeTextPaint.textSize = 8.5f * dp
-            val tw = badgeTextPaint.measureText(label)
-            val pillW = tw + 20f * dp
+            val leftW = badgeTextPaint.measureText(statusLabel) + 20f * dp
             val pillH = 18f * dp
-            val rect = RectF(w - pillW - 10f * dp, 10f * dp, w - 10f * dp, 10f * dp + pillH)
-            canvas.drawRoundRect(rect, 9f * dp, 9f * dp, pillDarkPaint)
-            canvas.drawRoundRect(rect, 9f * dp, 9f * dp, glassRimPaint)
+            val leftRect = RectF(10f * dp, 10f * dp, 10f * dp + leftW, 10f * dp + pillH)
+            canvas.drawRoundRect(leftRect, 9f * dp, 9f * dp, pillDarkPaint)
+            canvas.drawRoundRect(leftRect, 9f * dp, 9f * dp, glassRimPaint)
             dotPaint.color = if (isLiveNow) crimson else emerald
-            canvas.drawCircle(rect.left + 8f * dp, rect.centerY(), 3f * dp, dotPaint)
-            canvas.drawText(label, rect.left + 15f * dp, rect.centerY() + 3f * dp, badgeTextPaint)
+            canvas.drawCircle(leftRect.left + 8f * dp, leftRect.centerY(), 3f * dp, dotPaint)
+            canvas.drawText(statusLabel, leftRect.left + 15f * dp, leftRect.centerY() + 3f * dp, badgeTextPaint)
+
+            // Top-Right: Format & Aspect badge (Android Broadcast Spec)
+            val aspectLabel = when (workspace.layoutMode) {
+                CanvasLayoutMode.PORTRAIT -> "9:16 · 60 FPS"
+                CanvasLayoutMode.LANDSCAPE -> "16:9 · 60 FPS"
+                CanvasLayoutMode.DUAL_LAYOUT -> "DUAL · 60 FPS"
+            }
+            val rightW = badgeTextPaint.measureText(aspectLabel) + 14f * dp
+            val rightRect = RectF(w - rightW - 10f * dp, 10f * dp, w - 10f * dp, 10f * dp + pillH)
+            canvas.drawRoundRect(rightRect, 9f * dp, 9f * dp, pillDarkPaint)
+            canvas.drawRoundRect(rightRect, 9f * dp, 9f * dp, glassRimPaint)
+            badgeTextPaint.color = cyan
+            canvas.drawText(aspectLabel, rightRect.left + 7f * dp, rightRect.centerY() + 3f * dp, badgeTextPaint)
+            badgeTextPaint.color = 0xFFFFFFFF.toInt()
         }
 
         /** Signature Cikoo crimson-red rectangular bounding box with subtle glow + 8 crisp square handles. */
@@ -393,7 +407,7 @@ class InteractiveStudioCanvasView @JvmOverloads constructor(
             badgeTextPaint.textSize = 8.8f * dp
             val tagW = badgeTextPaint.measureText(tagText) + 12f * dp
             val tagH = 17f * dp
-            val tagTop = (rect.top - tagH - 4f * dp).coerceAtLeast(4f * dp)
+            val tagTop = (rect.top - tagH - 4f * dp).coerceAtLeast(32f * dp)
             val tagRect = RectF(rect.left, tagTop, rect.left + tagW, tagTop + tagH)
             canvas.drawRoundRect(tagRect, 4f * dp, 4f * dp, pillRosePaint)
             canvas.drawText(tagText, tagRect.left + 6f * dp, tagRect.centerY() + 3f * dp, badgeTextPaint)

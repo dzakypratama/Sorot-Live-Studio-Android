@@ -37,7 +37,7 @@
                 android:id="@+id/tvSelectedSourceTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Display Capture"
+                android:text="Tangkap Layar HP"
                 android:textColor="@color/sorot_text_primary"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -47,7 +47,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Tangkap seluruh layar perangkat secara zero-copy GPU."
+                android:text="Tangkap layar Android penuh secara zero-copy GPU 60 FPS."
                 android:textColor="@color/sorot_text_secondary"
                 android:textSize="11.5sp"
                 android:lineSpacingExtra="2dp" />
@@ -60,7 +60,7 @@
                 android:layout_marginTop="12dp"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
-                android:text="+ Add Display Capture"
+                android:text="+ Tambah Tangkap Layar HP"
                 android:textSize="12.5sp"
                 android:textStyle="bold"
                 app:cornerRadius="8dp" />

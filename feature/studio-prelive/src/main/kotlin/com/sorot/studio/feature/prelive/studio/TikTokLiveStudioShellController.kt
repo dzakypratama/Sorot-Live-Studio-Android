@@ -41,6 +41,8 @@ import com.sorot.studio.feature.prelive.databinding.ItemStudioSourceBinding
 import com.sorot.studio.feature.prelive.databinding.ViewTiktokLiveStudioShellBinding
 import java.util.Locale
 
+private data class Quad<A, B, C, D>(val a: A, val b: B, val c: C, val d: D)
+
 private data class AddSourceCatalogEntry(
     val displayTitle: String,
     val description: String,
@@ -48,21 +50,21 @@ private data class AddSourceCatalogEntry(
 )
 
 private val AddSourceCatalog = listOf(
-    AddSourceCatalogEntry("Audio Input Capture", "Tangkap suara mikrofon eksternal atau audio interface USB.", SourceType.BROWSER_SOURCE),
-    AddSourceCatalogEntry("Audio Output Capture", "Tangkap audio sistem atau suara game secara real-time.", SourceType.BROWSER_SOURCE),
-    AddSourceCatalogEntry("Browser", "Tambahkan overlay web alert, Saweria, Tako, atau StreamElements.", SourceType.BROWSER_SOURCE),
-    AddSourceCatalogEntry("Color", "Latar belakang warna solid atau blok aksen untuk tata letak.", SourceType.FRAME_EFFECT),
-    AddSourceCatalogEntry("Display Capture", "Tangkap seluruh layar perangkat secara zero-copy GPU.", SourceType.SCREEN_CAPTURE),
-    AddSourceCatalogEntry("Image", "Tampilkan gambar PNG transparan, logo channel, atau bingkai.", SourceType.IMAGE_LOGO),
-    AddSourceCatalogEntry("Image Slide Show", "Putar galeri sponsor atau promo secara bergantian.", SourceType.IMAGE_LOGO),
-    AddSourceCatalogEntry("Kamera HP (Wi-Fi)", "Hubungkan kamera ponsel kedua via jaringan Wi-Fi lokal.", SourceType.CAMERA),
-    AddSourceCatalogEntry("Media (Video)", "Putar intro video, stinger transisi, atau loop animasi.", SourceType.GAME_CAPTURE),
-    AddSourceCatalogEntry("Song Request", "Widget permintaan lagu penonton secara otomatis.", SourceType.LIVE_GOAL_WIDGET),
-    AddSourceCatalogEntry("Scene", "Sisipkan adegan lain sebagai nested scene layer.", SourceType.FRAME_EFFECT),
-    AddSourceCatalogEntry("Text", "Tambahkan judul acara, ticker info, atau running text.", SourceType.TEXT_OVERLAY),
-    AddSourceCatalogEntry("Clock Overlay", "Tampilkan jam real-time atau timer sesi LIVE.", SourceType.TEXT_OVERLAY),
-    AddSourceCatalogEntry("Video Capture Device", "Tangkap webcam USB (UVC) atau capture card HDMI.", SourceType.CAMERA),
-    AddSourceCatalogEntry("Window Capture", "Tangkap jendela aplikasi atau game spesifik secara terpisah.", SourceType.GAME_CAPTURE),
+    AddSourceCatalogEntry("Mikrofon Eksternal", "Tangkap suara mikrofon USB-C, clip-on, atau headset Bluetooth Android.", SourceType.BROWSER_SOURCE),
+    AddSourceCatalogEntry("Audio Internal Android", "Tangkap suara game dan aplikasi internal Android secara real-time.", SourceType.BROWSER_SOURCE),
+    AddSourceCatalogEntry("Overlay Browser", "Tambahkan alert Saweria, Tako, SociaBuzz, atau widget web interaktif.", SourceType.BROWSER_SOURCE),
+    AddSourceCatalogEntry("Blok Warna", "Latar belakang warna solid atau aksen bingkai untuk komposisi studio.", SourceType.FRAME_EFFECT),
+    AddSourceCatalogEntry("Tangkap Layar HP", "Tangkap layar Android penuh secara zero-copy GPU 60 FPS.", SourceType.SCREEN_CAPTURE),
+    AddSourceCatalogEntry("Gambar / Logo PNG", "Tampilkan watermark channel, bingkai facecam, atau banner promo.", SourceType.IMAGE_LOGO),
+    AddSourceCatalogEntry("Slideshow Sponsor", "Putar galeri gambar sponsor secara otomatis bergantian.", SourceType.IMAGE_LOGO),
+    AddSourceCatalogEntry("Kamera HP Kedua (Wi-Fi)", "Hubungkan kamera ponsel lain melalui jaringan Wi-Fi lokal.", SourceType.CAMERA),
+    AddSourceCatalogEntry("Media Video", "Putar intro siaran, animasi loop, atau transisi video MP4.", SourceType.GAME_CAPTURE),
+    AddSourceCatalogEntry("Song Request", "Widget permintaan lagu penonton secara otomatis di layar.", SourceType.LIVE_GOAL_WIDGET),
+    AddSourceCatalogEntry("Nested Scene", "Sisipkan adegan lain sebagai lapisan komposisi di adegan aktif.", SourceType.FRAME_EFFECT),
+    AddSourceCatalogEntry("Teks & Lower-Third", "Tambahkan judul siaran, ticker info, atau running text profesional.", SourceType.TEXT_OVERLAY),
+    AddSourceCatalogEntry("Jam & Timer LIVE", "Tampilkan jam real-time atau hitung mundur sesi siaran.", SourceType.TEXT_OVERLAY),
+    AddSourceCatalogEntry("Kamera USB (UVC)", "Hubungkan kamera eksternal USB-C / capture card HDMI ke Android.", SourceType.CAMERA),
+    AddSourceCatalogEntry("Tangkap Game / Aplikasi", "Tangkap jendela game atau aplikasi Android tertentu secara optimal.", SourceType.GAME_CAPTURE),
 )
 
 /**
@@ -243,8 +245,11 @@ class TikTokLiveStudioShellController(
             binding.tvLiveBadge.text = "LIVE · ${SorotFormatters.formatDuration(elapsedSeconds)}"
         }
         val p = workspace.performance
-        binding.tvTopTelemetry.text =
-            "${String.format(Locale.US, "%.0f", p.fps.coerceAtLeast(30f))} FPS  ·  CPU ${p.cpuUsagePercent}%"
+        binding.tvTopTelemetry.text = if (isWorkstationMode) {
+            "${String.format(Locale.US, "%.0f", p.fps.coerceAtLeast(30f))} FPS · CPU ${p.cpuUsagePercent}%"
+        } else {
+            "${String.format(Locale.US, "%.0f", p.fps.coerceAtLeast(30f))} FPS · ${p.cpuUsagePercent}%"
+        }
 
         val banner = workspace.noticeBanner ?: statusMessage
         binding.tvStatusBanner.isVisible = !banner.isNullOrBlank()
@@ -612,14 +617,15 @@ class TikTokLiveStudioShellController(
             val ch = items[position]
             val b = holder.binding
             b.tvChannelLabel.text = ch.label
-            val (badgeRes, iconRes, tintColor) = when (ch.id) {
-                AudioChannelId.MIC -> Triple(DesignR.drawable.bg_icon_badge_cyan, DesignR.drawable.ic_mic, 0xFF1CC5DC.toInt())
-                AudioChannelId.SPEAKER_SYSTEM -> Triple(DesignR.drawable.bg_icon_badge_indigo, DesignR.drawable.ic_volume_up, 0xFF818CF8.toInt())
-                AudioChannelId.MEDIA_BGM -> Triple(DesignR.drawable.bg_icon_badge_rose, DesignR.drawable.ic_music, 0xFFFB7185.toInt())
+            val (badgeRes, iconRes, tintColor, deviceHint) = when (ch.id) {
+                AudioChannelId.MIC -> Quad(DesignR.drawable.bg_icon_badge_cyan, DesignR.drawable.ic_mic, 0xFF1CC5DC.toInt(), "Mic Internal / Bluetooth ▾")
+                AudioChannelId.SPEAKER_SYSTEM -> Quad(DesignR.drawable.bg_icon_badge_indigo, DesignR.drawable.ic_volume_up, 0xFF818CF8.toInt(), "Audio Game & Sistem ▾")
+                AudioChannelId.MEDIA_BGM -> Quad(DesignR.drawable.bg_icon_badge_rose, DesignR.drawable.ic_music, 0xFFFB7185.toInt(), "Efek Suara & BGM ▾")
             }
             b.channelIconBadge.setBackgroundResource(badgeRes)
             b.ivChannelIcon.setImageResource(iconRes)
             b.ivChannelIcon.imageTintList = ColorStateList.valueOf(tintColor)
+            b.tvAudioDevice.text = deviceHint
             val pct = (ch.volume * 100).toInt()
             b.tvChannelVolume.text = if (ch.muted) "MUTE" else "$pct%"
             b.tvChannelVolume.setTextColor(if (ch.muted) 0xFFE11D48.toInt() else 0xFF1CC5DC.toInt())

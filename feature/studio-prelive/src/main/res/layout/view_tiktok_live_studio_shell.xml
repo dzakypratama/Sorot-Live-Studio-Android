@@ -66,15 +66,30 @@
             android:layout_height="1dp"
             android:layout_weight="1" />
 
-        <TextView
-            android:id="@+id/tvTopTelemetry"
-            style="@style/TextAppearance.SorotStudio.Mono"
+        <LinearLayout
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="24dp"
             android:layout_marginEnd="6dp"
-            android:text="60 FPS · CPU 0%"
-            android:textColor="@color/sorot_text_secondary"
-            android:textSize="10sp" />
+            android:background="@drawable/bg_telemetry_pill"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="8dp">
+
+            <View
+                android:layout_width="6dp"
+                android:layout_height="6dp"
+                android:background="@drawable/bg_dot_good" />
+
+            <TextView
+                android:id="@+id/tvTopTelemetry"
+                style="@style/TextAppearance.SorotStudio.Mono"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:text="60 FPS · 14%"
+                android:textColor="@color/sorot_text_primary"
+                android:textSize="9.5sp" />
+        </LinearLayout>
 
         <ImageButton
             android:id="@+id/btnSwitchCamera"
@@ -173,11 +188,11 @@
         android:id="@+id/canvasStageArea"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1.15"
-        android:background="@color/sorot_bg_canvas"
+        android:layout_weight="1.18"
+        android:background="@drawable/bg_stage_backdrop"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:paddingTop="4dp"
+        android:paddingTop="6dp"
         android:paddingBottom="6dp">
 
         <com.sorot.studio.feature.prelive.studio.InteractiveStudioCanvasView
@@ -200,13 +215,17 @@
                 android:layout_height="match_parent"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingHorizontal="10dp">
+                android:paddingHorizontal="12dp">
 
-                <TextView android:id="@+id/btnFloatProperties" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Properties" android:textColor="@color/sorot_text_primary" android:textSize="10.5sp" />
-                <TextView android:id="@+id/btnFloatFilters" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:text="Filters" android:textColor="@color/sorot_text_primary" android:textSize="10.5sp" />
-                <TextView android:id="@+id/btnFloatCrop" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:text="Crop" android:textColor="@color/sorot_text_primary" android:textSize="10.5sp" />
-                <TextView android:id="@+id/btnFloatTransform" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:text="Transform" android:textColor="@color/sorot_text_primary" android:textSize="10.5sp" />
-                <ImageButton android:id="@+id/btnFloatDelete" android:layout_width="24dp" android:layout_height="24dp" android:layout_marginStart="6dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Hapus source" android:src="@drawable/ic_delete" app:tint="@color/sorot_accent_primary" />
+                <TextView android:id="@+id/btnFloatProperties" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Properties" android:textColor="@color/sorot_text_primary" android:textSize="10.5sp" android:textStyle="bold" />
+                <View android:layout_width="1dp" android:layout_height="12dp" android:layout_marginHorizontal="9dp" android:background="@color/sorot_border_strong" />
+                <TextView android:id="@+id/btnFloatFilters" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Filters" android:textColor="@color/sorot_text_primary" android:textSize="10.5sp" android:textStyle="bold" />
+                <View android:layout_width="1dp" android:layout_height="12dp" android:layout_marginHorizontal="9dp" android:background="@color/sorot_border_strong" />
+                <TextView android:id="@+id/btnFloatCrop" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Crop" android:textColor="@color/sorot_text_primary" android:textSize="10.5sp" android:textStyle="bold" />
+                <View android:layout_width="1dp" android:layout_height="12dp" android:layout_marginHorizontal="9dp" android:background="@color/sorot_border_strong" />
+                <TextView android:id="@+id/btnFloatTransform" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Transform" android:textColor="@color/sorot_text_primary" android:textSize="10.5sp" android:textStyle="bold" />
+                <View android:layout_width="1dp" android:layout_height="12dp" android:layout_marginHorizontal="8dp" android:background="@color/sorot_border_strong" />
+                <ImageButton android:id="@+id/btnFloatDelete" android:layout_width="22dp" android:layout_height="22dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Hapus source" android:src="@drawable/ic_delete" app:tint="@color/sorot_accent_primary" />
             </LinearLayout>
         </HorizontalScrollView>
 

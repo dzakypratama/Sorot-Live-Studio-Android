@@ -83,10 +83,10 @@
         android:layout_width="match_parent"
         android:layout_height="24dp"
         android:layout_marginTop="4dp"
-        android:background="@drawable/bg_rail_item_active"
+        android:background="@drawable/bg_telemetry_pill"
         android:gravity="center_vertical"
-        android:paddingHorizontal="8dp"
-        android:text="Default ▾"
+        android:paddingHorizontal="9dp"
+        android:text="Mic Internal ▾"
         android:textColor="@color/sorot_text_secondary"
-        android:textSize="10.5sp" />
+        android:textSize="10sp" />
 </LinearLayout>
